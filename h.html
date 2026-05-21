@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Veltrix | Paujan — Galaxy Portfolio Ultimate</title>
+
+  <!-- CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- ========== TAILWIND CONFIG ========== -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+            'orbitron': ['Orbitron', 'sans-serif'],
+          },
+          animation: {
+            'float': 'floatGalaxy 5s ease-in-out infinite',
+            'shimmer': 'galaxyShimmer 4s linear infinite',
+            'twinkle': 'twinkle 3s ease-in-out infinite',
+            'slideIn': 'slideInRight 0.4s ease',
+            'fadeIn': 'fadeIn 0.5s ease',
+            'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+          },
+          keyframes: {
+            floatGalaxy: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-15px)' },
+            },
+            galaxyShimmer: {
+              '0%': { backgroundPosition: '0% 50%' },
+              '100%': { backgroundPosition: '300% 50%' },
+            },
+            twinkle: {
+              '0%, 100%': { opacity: '0.2', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.5)' },
+            },
+            slideInRight: {
+              'from': { transform: 'translateX(100%)', opacity: '0' },
+              'to': { transform: 'translateX(0)', opacity: '1' },
+            },
+            fadeIn: {
+              'from': { opacity: '0' },
+              'to': { opacity: '1' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 20px rgba(96,165,250,0.3)' },
+              '50%': { boxShadow: '0 0 40px rgba(96,165,250,0.6)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* ========== CSS CUSTOM PROPERTIES ========== */
+    :root {
+      --bg-primary: #0a0a2a;
+      --bg-secondary: #0f0f3a;
+      --bg-card: rgba(15, 25, 55, 0.6);
+      --text-primary: #ffffff;
+      --text-secondary: #94a3b8;
+      --accent-blue: #60a5fa;
+      --accent-purple: #a78bfa;
+      --accent-pink: #f472b6;
+      --accent-green: #34d399;
+      --accent-red: #f87171;
+      --accent-yellow: #fbbf24;
+      --border-color: rgba(96, 165, 250, 0.3);
+      --glass-bg: rgba(15, 25, 55, 0.6);
+      --glass-border: rgba(96, 165, 250, 0.3);
+      --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 20px rgba(96, 165, 250, 0.1);
+      --neon-glow: 0 0 20px rgba(96, 165, 250, 0.3);
+      --input-bg: rgba(15, 25, 55, 0.8);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #e2e8f0;
+      --bg-card: rgba(255, 255, 255, 0.8);
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --border-color: rgba(59, 130, 246, 0.3);
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(59, 130, 246, 0.3);
+      --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1), 0 0 20px rgba(59, 130, 246, 0.1);
+      --neon-glow: 0 0 20px rgba(59, 130, 246, 0.2);
+      --input-bg: rgba(255, 255, 255, 0.9);
+    }
+
+    /* ========== RESET ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background 0.5s, color 0.5s;
+      min-height: 100vh;
+    }
+
+    /* ========== BACKGROUND ========== */
+    .galaxy-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+    [data-theme="dark"] .galaxy-bg {
+      background: radial-gradient(ellipse at center, #0a0a2a 0%, #030318 100%);
+    }
+    [data-theme="light"] .galaxy-bg {
+      background: radial-gradient(ellipse at center, #f1f5f9 0%, #e2e8f0 100%);
+    }
+
+    .stars-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ========== NEBULA ========== */
+    .nebula {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: -1;
+      animation: nebulaFloat 20s ease-in-out infinite;
+    }
+    .nebula-1 {
+      width: 60vw;
+      height: 60vw;
+      top: -25%;
+      left: -15%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.12), transparent);
+    }
+    .nebula-2 {
+      width: 50vw;
+      height: 50vw;
+      bottom: -20%;
+      right: -10%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.12), transparent);
+      animation-delay: -8s;
+    }
+    @keyframes nebulaFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(3%, -2%) scale(1.05); }
+    }
+
+    /* ========== GLASS CARD ========== */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-blue);
+      box-shadow: var(--card-shadow);
+    }
+
+    /* ========== GRADIENT TEXT ========== */
+    .gradient-text {
+      background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6, #60a5fa);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: galaxyShimmer 4s linear infinite;
+    }
+
+    /* ========== BUTTONS ========== */
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      border: none;
+      color: white;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(96, 165, 250, 0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--accent-blue);
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: rgba(96, 165, 250, 0.1);
+      transform: scale(1.05);
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border: none;
+      color: white;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .btn-danger:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+    }
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      color: white;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .btn-success:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    }
+
+    /* ========== INPUT STYLES ========== */
+    .input-field {
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: var(--text-primary);
+      outline: none;
+      transition: all 0.3s;
+      width: 100%;
+      font-size: 14px;
+    }
+    .input-field:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 15px rgba(96, 165, 250, 0.3);
+    }
+    .input-field::placeholder {
+      color: var(--text-secondary);
+    }
+    textarea.input-field {
+      resize: vertical;
+      min-height: 100px;
+    }
+    select.input-field {
+      appearance: none;
+      cursor: pointer;
+    }
+
+    /* ========== MODAL ========== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 99998;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 28px;
+      max-width: 600px;
+      width: 95%;
+      max-height: 85vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ========== SCROLL PROGRESS ========== */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+      z-index: 100001;
+      transition: width 0.1s linear;
+    }
+
+    /* ========== TOAST ========== */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      padding: 14px 20px;
+      border-radius: 14px;
+      backdrop-filter: blur(16px);
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      animation: slideInRight 0.4s ease;
+      min-width: 300px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    .toast.success { background: rgba(16, 185, 129, 0.9); }
+    .toast.error { background: rgba(239, 68, 68, 0.9); }
+    .toast.info { background: rgba(59, 130, 246, 0.9); }
+    .toast.warning { background: rgba(251, 191, 36, 0.9); }
+
+    /* ========== PRELOADER ========== */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background: #0a0a2a;
+      z-index: 9999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 0.6s, visibility 0.6s;
+    }
+    .preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-ring {
+      width: 70px;
+      height: 70px;
+      border: 4px solid rgba(96, 165, 250, 0.2);
+      border-top-color: #60a5fa;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      box-shadow: 0 0 30px rgba(96, 165, 250, 0.5);
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ========== AI CHAT ========== */
+    .ai-chat-btn {
+      position: fixed;
+      bottom: 100px;
+      right: 20px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      border: none;
+      color: white;
+      cursor: pointer;
+      z-index: 1000;
+      transition: all 0.3s;
+      box-shadow: 0 0 25px rgba(96, 165, 250, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .ai-chat-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 35px rgba(96, 165, 250, 0.9);
+    }
+    .ai-chat-window {
+      position: fixed;
+      bottom: 170px;
+      right: 20px;
+      width: 380px;
+      height: 520px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(96, 165, 250, 0.3);
+      display: none;
+      flex-direction: column;
+      z-index: 1000;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    .ai-chat-window.active {
+      display: flex;
+    }
+    .ai-chat-header {
+      background: linear-gradient(135deg, #1e1b4b, #0f172a);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      color: white;
+    }
+    .ai-chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ai-message {
+      background: rgba(30, 41, 59, 0.8);
+      padding: 10px 14px;
+      border-radius: 16px;
+      max-width: 85%;
+      align-self: flex-start;
+      font-size: 13px;
+      border-left: 3px solid #60a5fa;
+      color: #e2e8f0;
+    }
+    .user-message {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      padding: 10px 14px;
+      border-radius: 16px;
+      max-width: 85%;
+      align-self: flex-end;
+      color: white;
+      font-size: 13px;
+    }
+    .ai-chat-input-area {
+      display: flex;
+      padding: 12px;
+      border-top: 1px solid var(--border-color);
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+    .ai-chat-input-area input {
+      flex: 1;
+      padding: 10px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 25px;
+      outline: none;
+      font-size: 13px;
+      background: var(--input-bg);
+      color: var(--text-primary);
+    }
+    .ai-chat-input-area button {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      border: none;
+      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    /* ========== KANBAN BOARD ========== */
+    .kanban-column {
+      background: var(--glass-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 300px;
+      min-width: 250px;
+    }
+    .kanban-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: grab;
+      transition: all 0.2s;
+    }
+    .kanban-card:hover {
+      border-color: var(--accent-blue);
+      box-shadow: var(--neon-glow);
+    }
+    .kanban-card:active {
+      cursor: grabbing;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .ai-chat-window {
+        width: 92vw;
+        right: 4%;
+        bottom: 160px;
+        height: 450px;
+      }
+      .kanban-column {
+        min-width: 100%;
+      }
+      .modal-content {
+        padding: 18px;
+        width: 98%;
+      }
+    }
+
+    /* ========== SCROLLBAR ========== */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-blue);
+    }
+
+    /* ========== PAGE SECTIONS ========== */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    /* ========== TABLE STYLES ========== */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .data-table th {
+      background: rgba(96, 165, 250, 0.2);
+      padding: 12px 14px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--accent-blue);
+      border-bottom: 2px solid var(--border-color);
+    }
+    .data-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13px;
+    }
+    .data-table tr:hover td {
+      background: rgba(96, 165, 250, 0.05);
+    }
+
+    /* ========== STAT CARD ========== */
+    .stat-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .stat-card:hover {
+      border-color: var(--accent-blue);
+      box-shadow: var(--neon-glow);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== PRELOADER ========== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-ring mb-5"></div>
+    <h2 class="text-2xl font-black gradient-text font-orbitron">VELTRIX</h2>
+    <p class="text-sm text-gray-400 mt-2">Loading galaxy experience...</p>
+  </div>
+
+  <!-- ========== SCROLL PROGRESS ========== -->
+  <div id="scrollProgress"></div>
+
+  <!-- ========== TOAST CONTAINER ========== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========== BACKGROUND ========== -->
+  <div class="galaxy-bg"></div>
+  <div class="stars-container" id="starsContainer"></div>
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="navbar" style="background: var(--glass-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-color);">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
+      <h1 class="text-xl md:text-2xl font-black gradient-text font-orbitron">VELTRIX</h1>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex gap-6 font-medium text-sm" id="desktopNav">
+        <a href="#home" class="nav-link hover:text-blue-400 transition cursor-pointer">Home</a>
+        <a href="#projects" class="nav-link hover:text-blue-400 transition cursor-pointer">Projects</a>
+        <a href="#testimonials" class="nav-link hover:text-blue-400 transition cursor-pointer">Testimonials</a>
+        <a href="#contact" class="nav-link hover:text-blue-400 transition cursor-pointer">Contact</a>
+        <a href="#dashboard" class="nav-link hover:text-blue-400 transition cursor-pointer" id="dashboardNavLink">
+          <i class="fas fa-chart-bar mr-1"></i> Dashboard
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center border border-blue-400/30 hover:bg-white/20 transition" title="Toggle Theme">
+          <i class="fas fa-moon text-blue-400" id="themeIcon"></i>
+        </button>
+        <!-- User Menu -->
+        <div id="userMenuArea" class="relative">
+          <button id="userMenuBtn" class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-sm">
+            <i class="fas fa-user"></i>
+          </button>
+          <div id="userDropdown" class="hidden absolute right-0 top-12 w-48 bg-gray-900 border border-gray-700 rounded-xl overflow-hidden shadow-xl z-50">
+            <div class="px-4 py-3 text-sm border-b border-gray-700" id="dropdownUserInfo">Belum login</div>
+            <button onclick="navigateTo('login')" class="w-full text-left px-4 py-2 text-sm hover:bg-blue-600 transition flex items-center gap-2" id="dropdownLoginBtn">
+              <i class="fas fa-sign-in-alt"></i> Login Admin
+            </button>
+            <button onclick="handleLogout()" class="w-full text-left px-4 py-2 text-sm hover:bg-red-600 transition flex items-center gap-2 hidden" id="dropdownLogoutBtn">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+          </div>
+        </div>
+        <!-- Mobile Menu -->
+        <button id="mobileMenuBtn" class="md:hidden w-9 h-9 rounded-full bg-white/10 flex items-center justify-center border border-blue-400/30">
+          <i class="fas fa-bars text-blue-400"></i>
+        </button>
+      </div>
+    </div>
+  <!-- Mobile Nav -->
+  <div id="mobileMenu" class="hidden md:hidden bg-black/90 backdrop-blur-lg border-t border-blue-400/20 py-3 px-4 flex flex-col gap-2">
+    <a href="#home" class="hover:text-blue-400 py-2 cursor-pointer mobile-nav-link">🏠 Home</a>
+    <a href="#projects" class="hover:text-blue-400 py-2 cursor-pointer mobile-nav-link">📂 Projects</a>
+    <a href="#testimonials" class="hover:text-blue-400 py-2 cursor-pointer mobile-nav-link">⭐ Testimonials</a>
+    <a href="#contact" class="hover:text-blue-400 py-2 cursor-pointer mobile-nav-link">📧 Contact</a>
+    <a href="#dashboard" class="hover:text-blue-400 py-2 cursor-pointer mobile-nav-link" id="mobileDashboardLink">📊 Dashboard</a>
+  </div>
+</header>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="pt-16">
+
+  <!-- ==================== HOME PAGE ==================== -->
+  <section class="page-section active" id="page-home">
+    <!-- Hero -->
+    <div class="min-h-screen flex items-center px-4 md:px-6">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 md:gap-12 items-center w-full">
+        <div class="text-center lg:text-left reveal-left">
+          <span class="text-xs md:text-sm uppercase tracking-[0.3em] font-semibold text-blue-400">✦ Digital Artisan ✦</span>
+          <h1 class="text-4xl md:text-6xl font-black mt-4 mb-4 leading-tight">
+            Halo, Saya <br>
+            <span class="gradient-text font-orbitron">Paujan</span>
+          </h1>
+          <div class="text-xl md:text-2xl font-semibold mb-5 h-8" id="typingContainer">
+            <span id="typingText"></span><span class="typing-cursor ml-1" style="border-right: 2px solid #60a5fa; animation: blink 0.8s step-end infinite;">&nbsp;</span>
+          </div>
+          <p class="text-gray-400 text-sm md:text-base max-w-xl leading-relaxed mb-8 mx-auto lg:mx-0">
+            Spesialis dalam menciptakan identitas visual modern — poster, brosur, logo, dan branding aesthetic dengan sentuhan galaksi.
+          </p>
+          <div class="flex flex-wrap gap-3 justify-center lg:justify-start">
+            <a href="#projects" class="btn-primary px-5 py-3 rounded-xl font-semibold text-white flex items-center gap-2" onclick="navigateTo('projects')">
+              <i class="fas fa-arrow-right"></i> Lihat Karya
+            </a>
+            <a href="#contact" class="btn-outline px-5 py-3 rounded-xl font-medium flex items-center gap-2" onclick="navigateTo('contact')">
+              <i class="fas fa-paper-plane"></i> Hubungi
+            </a>
+            <button onclick="downloadCV()" class="btn-outline px-5 py-3 rounded-xl font-medium flex items-center gap-2">
+              <i class="fas fa-download"></i> Download CV
+            </button>
+          </div>
+        </div>
+        <div class="flex justify-center reveal-right">
+          <div class="floating w-72 h-72 md:w-80 md:h-80 rounded-3xl glass-card flex flex-col justify-center items-center shadow-2xl p-5 md:p-6">
+            <div class="w-36 h-36 md:w-44 md:h-44 rounded-full bg-gradient-to-br from-blue-500/30 to-purple-500/30 overflow-hidden shadow-lg flex items-center justify-center border-2 border-blue-400/50">
+              <img src="https://i.ibb.co.com/8ns8H8vN/file-00000000346071fdb543d2f520d42cbf.jpg" alt="Logo" class="w-full h-full object-cover rounded-full" onerror="this.src='https://placehold.co/400x400/3b82f6/white?text=PAUJAN'">
+            </div>
+            <h2 class="text-xl md:text-2xl font-black mt-4 gradient-text font-orbitron">VELTRIX</h2>
+            <p class="text-gray-400 text-sm">Design • Motion • Identity</p>
+            <div class="flex gap-4 mt-4 text-gray-400 text-lg" id="heroSocialIcons"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="max-w-7xl mx-auto px-4 py-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="glass-card p-5 rounded-xl text-center reveal-scale">
+          <i class="fas fa-smile text-3xl mb-2 text-blue-400"></i>
+          <h3 class="text-3xl md:text-4xl font-black"><span id="statSatisfaction">97</span>%</h3>
+          <p class="text-xs text-gray-400">Kepuasan Klien</p>
+        </div>
+        <div class="glass-card p-5 rounded-xl text-center reveal-scale">
+          <i class="fas fa-bolt text-3xl mb-2 text-purple-400"></i>
+          <h3 class="text-3xl md:text-4xl font-black"><span id="statProjects">0</span>+</h3>
+          <p class="text-xs text-gray-400">Project Selesai</p>
+        </div>
+        <div class="glass-card p-5 rounded-xl text-center reveal-scale">
+          <i class="fas fa-users text-3xl mb-2 text-pink-400"></i>
+          <h3 class="text-3xl md:text-4xl font-black"><span id="statClients">0</span>+</h3>
+          <p class="text-xs text-gray-400">Client</p>
+        </div>
+        <div class="glass-card p-5 rounded-xl text-center reveal-scale">
+          <i class="fas fa-globe text-3xl mb-2 text-cyan-400"></i>
+          <h3 class="text-3xl md:text-4xl font-black"><span id="statCities">15</span>+</h3>
+          <p class="text-xs text-gray-400">Kota</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS PAGE ==================== -->
+  <section class="page-section" id="page-projects">
+    <div class="max-w-7xl mx-auto px-4 py-16 md:py-20">
+      <div class="text-center mb-10 reveal">
+        <h2 class="text-3xl md:text-5xl font-black mb-3">Karya <span class="gradient-text">Galaksi</span></h2>
+        <p class="text-gray-400 text-sm md:text-base">✨ Klik untuk lihat detail ✨</p>
+      </div>
+      <!-- Search & Filter -->
+      <div class="flex flex-col sm:flex-row gap-4 mb-8 justify-center">
+        <div class="relative flex-1 max-w-md">
+          <input type="text" id="projectSearch" class="input-field pl-10" placeholder="Cari project..." oninput="filterProjects()">
+          <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+        </div>
+        <select id="projectCategoryFilter" class="input-field max-w-[200px]" onchange="filterProjects()">
+          <option value="all">Semua Kategori</option>
+          <option value="poster">Poster</option>
+          <option value="logo">Logo</option>
+          <option value="branding">Branding</option>
+          <option value="brosur">Brosur</option>
+        </select>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 md:gap-8" id="projectsGrid"></div>
+      <div id="noProjects" class="text-center text-gray-400 py-12 hidden">
+        <i class="fas fa-search text-5xl mb-4"></i>
+        <p>Tidak ada project ditemukan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS PAGE ==================== -->
+  <section class="page-section" id="page-testimonials">
+    <div class="max-w-7xl mx-auto px-4 py-16 md:py-20">
+      <div class="text-center mb-10 reveal">
+        <h2 class="text-3xl md:text-5xl font-black mb-3">Apa Kata <span class="gradient-text">Client</span></h2>
+        <p class="text-gray-400 text-sm md:text-base">✨ Testimoni dari klien yang sudah bekerja sama ✨</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6" id="testimonialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT PAGE ==================== -->
+  <section class="page-section" id="page-contact">
+    <div class="max-w-4xl mx-auto px-4 py-16 md:py-20">
+      <div class="text-center mb-10 reveal">
+        <h2 class="text-3xl md:text-5xl font-black mb-3">Mari <span class="gradient-text">Berkolaborasi</span></h2>
+        <p class="text-gray-400 text-sm md:text-base">✨ Konsultasi gratis untuk project pertama Anda ✨</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Contact Info -->
+        <div class="space-y-4 reveal-left">
+          <a href="https://wa.me/6283171081845" target="_blank" class="glass-card rounded-xl p-5 flex items-center gap-4 hover:border-green-400 transition group">
+            <i class="fab fa-whatsapp text-3xl text-green-400"></i>
+            <div><h3 class="font-bold">WhatsApp</h3><p class="text-gray-400 text-sm">+62 831-7108-1845</p></div>
+          </a>
+          <a href="https://instagram.com/ramzuyz_jpeg" target="_blank" class="glass-card rounded-xl p-5 flex items-center gap-4 hover:border-pink-400 transition group">
+            <i class="fab fa-instagram text-3xl text-pink-400"></i>
+            <div><h3 class="font-bold">Instagram</h3><p class="text-gray-400 text-sm">@ramzuyz_jpeg</p></div>
+          </a>
+          <a href="mailto:paujan@email.com" class="glass-card rounded-xl p-5 flex items-center gap-4 hover:border-blue-400 transition group">
+            <i class="fas fa-envelope text-3xl text-blue-400"></i>
+            <div><h3 class="font-bold">Email</h3><p class="text-gray-400 text-sm">paujan@email.com</p></div>
+          </a>
+        </div>
+        <!-- Contact Form -->
+        <div class="glass-card rounded-xl p-6 reveal-right">
+          <h3 class="text-xl font-bold mb-4">Kirim Pesan</h3>
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <input type="text" name="name" class="input-field" placeholder="Nama lengkap" required>
+            <input type="email" name="email" class="input-field" placeholder="Email aktif" required>
+            <input type="text" name="subject" class="input-field" placeholder="Subjek pesan" required>
+            <textarea name="message" class="input-field" placeholder="Deskripsikan kebutuhan desain Anda..." required></textarea>
+            <button type="submit" class="btn-primary w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2">
+              <i class="fas fa-paper-plane"></i> Kirim Pesan
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOGIN PAGE ==================== -->
+  <section class="page-section" id="page-login">
+    <div class="min-h-screen flex items-center justify-center px-4">
+      <div class="glass-card rounded-2xl p-8 max-w-md w-full reveal-scale">
+        <div class="text-center mb-6">
+          <i class="fas fa-lock text-5xl gradient-text mb-3"></i>
+          <h2 class="text-2xl font-black">Admin <span class="gradient-text">Login</span></h2>
+          <p class="text-gray-400 text-sm mt-1">Masuk untuk mengelola portfolio</p>
+        </div>
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="text-sm font-medium text-gray-300 mb-1 block">Username</label>
+            <input type="text" id="loginUsername" class="input-field" placeholder="Masukkan username" required>
+          </div>
+          <div>
+            <label class="text-sm font-medium text-gray-300 mb-1 block">Password</label>
+            <input type="password" id="loginPassword" class="input-field" placeholder="Masukkan password" required>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2">
+            <i class="fas fa-sign-in-alt"></i> Masuk
+          </button>
+        </form>
+        <p class="text-center text-gray-500 text-xs mt-4">Default: admin / admin123</p>
+        <button onclick="navigateTo('home')" class="w-full text-center text-blue-400 hover:underline mt-3 text-sm">
+          ← Kembali ke Home
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD PAGE ==================== -->
+  <section class="page-section" id="page-dashboard">
+    <div class="max-w-7xl mx-auto px-4 py-10 md:py-16">
+      <!-- Dashboard Header -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl md:text-4xl font-black">📊 <span class="gradient-text">Dashboard</span></h2>
+          <p class="text-gray-400 text-sm">Selamat datang, <span id="dashboardUsername">Admin</span></p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button onclick="exportAllData()" class="btn-outline px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+            <i class="fas fa-download"></i> Export Data
+          </button>
+          <button onclick="importAllData()" class="btn-outline px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+            <i class="fas fa-upload"></i> Import Data
+          </button>
+          <button onclick="resetAllData()" class="btn-danger px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+            <i class="fas fa-trash"></i> Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8" id="dashboardStats"></div>
+
+      <!-- Dashboard Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6" id="dashboardTabs">
+        <button class="btn-primary px-4 py-2 rounded-xl text-sm active" data-tab="projects">📂 Projects</button>
+        <button class="btn-outline px-4 py-2 rounded-xl text-sm" data-tab="clients">👥 Clients</button>
+        <button class="btn-outline px-4 py-2 rounded-xl text-sm" data-tab="timeline">📅 Timeline</button>
+        <button class="btn-outline px-4 py-2 rounded-xl text-sm" data-tab="testimonials">⭐ Testimonials</button>
+        <button class="btn-outline px-4 py-2 rounded-xl text-sm" data-tab="invoices">💰 Invoices</button>
+        <button class="btn-outline px-4 py-2 rounded-xl text-sm" data-tab="income">📊 Income</button>
+        <button class="btn-outline px-4 py-2 rounded-xl text-sm" data-tab="settings">⚙️ Settings</button>
+      </div>
+
+      <!-- Tab Contents -->
+      <div id="dashboardContent" class="glass-card rounded-2xl p-6"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="py-6 text-center text-gray-500 text-xs border-t border-gray-800">
+  © 2026 Veltrix — Paujan | Creative Designer | ✨ Galaxy Edition Ultimate ✨
+</footer>
+
+<!-- ========== AI CHAT ========== -->
+<button class="ai-chat-btn" id="aiChatBtn">
+  <i class="fas fa-robot"></i>
+</button>
+<div class="ai-chat-window" id="aiChatWindow">
+  <div class="ai-chat-header">
+    <h3 class="font-semibold"><i class="fas fa-robot mr-2"></i> Veltrix AI</h3>
+    <div class="flex gap-2">
+      <button id="aiChatReset" style="background:none; border:none; color:#94a3b8; font-size:16px; cursor:pointer;" title="Reset Chat">
+        <i class="fas fa-redo"></i>
+      </button>
+      <button id="aiChatClose" style="background:none; border:none; color:white; font-size:22px; cursor:pointer;">&times;</button>
+    </div>
+  </div>
+  <div class="ai-chat-messages" id="aiChatMessages"></div>
+  <div class="ai-chat-input-area">
+    <input type="text" id="aiChatInput" placeholder="Tanyakan sesuatu...">
+    <button onclick="sendAIMessage()"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<!-- ========== BACK TO TOP ========== -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed; bottom:20px; left:20px; width:40px; height:40px; border-radius:50%; background:var(--glass-bg); border:1px solid var(--border-color); color:var(--accent-blue); cursor:pointer; z-index:999; opacity:0; transition:opacity 0.3s; display:flex; align-items:center; justify-content:center;">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- ========== MODAL ========== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<!-- ========== HIDDEN FILE INPUT FOR IMPORT ========== -->
+<input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="handleImportFile(event)">
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+  // =============================================
+  // KONFIGURASI - GANTI SESUAI DATA LO
+  // =============================================
+  const CONFIG = {
+    FORMSPREE_ID: 'FORMSPREE_ID_LO', // Ganti dengan ID Formspree lo
+    IMGBB_API_KEY: 'IMGBB_API_KEY_LO', // Ganti dengan API Key ImgBB lo
+    CV_URL: 'https://drive.google.com/uc?export=download&id=CV_FILE_ID_LO', // Ganti dengan URL CV lo
+    ADMIN_USERNAME: 'admin',
+    ADMIN_PASSWORD: 'admin123',
+    OWNER: {
+      name: 'Paujan',
+      wa: '6283171081845',
+      ig: 'ramzuyz_jpeg',
+      email: 'paujan@email.com',
+    },
+    SOCIAL_LINKS: {
+      figma: '#',
+      behance: '#',
+      dribbble: '#',
+      instagram: 'https://instagram.com/ramzuyz_jpeg',
+    },
+  };
+
+  // =============================================
+  // DATABASE LOKAL (LocalStorage)
+  // =============================================
+  const DB_KEYS = {
+    PROJECTS: 'veltrix_projects',
+    CLIENTS: 'veltrix_clients',
+    TESTIMONIALS: 'veltrix_testimonials',
+    INVOICES: 'veltrix_invoices',
+    CONTACTS: 'veltrix_contacts',
+    SETTINGS: 'veltrix_settings',
+    USER: 'veltrix_user',
+    THEME: 'veltrix_theme',
+    CHAT_HISTORY: 'veltrix_chat_history',
+  };
+
+  // Default data
+  const DEFAULT_PROJECTS = [
+    { id: 1, title: '🌌 Neo Tokyo Poster', category: 'poster', desc: 'Poster cyberpunk neon dengan kombinasi warna ungu, biru, dan pink.', image: 'https://picsum.photos/id/104/400/500', date: '2025-01-15', status: 'done' },
+    { id: 2, title: '✨ Brand Identity Coffee', category: 'branding', desc: 'Paket branding lengkap untuk coffee shop premium.', image: 'https://picsum.photos/id/20/400/500', date: '2025-02-20', status: 'done' },
+    { id: 3, title: '🎪 Festival Musik', category: 'brosur', desc: 'Brosur festival musik dengan desain bold dan tipografi ekspresif.', image: 'https://picsum.photos/id/106/400/500', date: '2025-03-10', status: 'done' },
+    { id: 4, title: '⭐ Logo Tech Startup', category: 'logo', desc: 'Logo modern untuk startup teknologi dengan konsep minimalis.', image: 'https://picsum.photos/id/180/400/500', date: '2025-04-05', status: 'ongoing' },
+    { id: 5, title: '🎨 Poster Art Exhibition', category: 'poster', desc: 'Poster pameran seni kontemporer dengan gaya abstrak.', image: 'https://picsum.photos/id/26/400/500', date: '2025-05-01', status: 'pending' },
+  ];
+
+  const DEFAULT_CLIENTS = [
+    { id: 1, name: 'Budi Santoso', wa: '62812345678', email: 'budi@email.com', project: 'Neo Tokyo Poster', total: 350000, date: '2025-01-15' },
+    { id: 2, name: 'Coffee Lab', wa: '62898765432', email: 'hello@coffeelab.id', project: 'Brand Identity', total: 800000, date: '2025-02-20' },
+    { id: 3, name: 'Festival Nusantara', wa: '62855512345', email: 'info@festnus.com', project: 'Festival Musik', total: 500000, date: '2025-03-10' },
+  ];
+
+  const DEFAULT_TESTIMONIALS = [
+    { id: 1, name: 'Budi Santoso', role: 'CEO Startup', text: 'Desainnya keren banget! Sangat puas dengan hasil kerja Paujan. Fast response dan kualitas premium.', rating: 5, date: '2025-01-20' },
+    { id: 2, name: 'Sarah Amalia', role: 'Marketing Manager', text: 'Profesional dan tepat waktu. Branding coffee shop kami jadi naik level. Highly recommended!', rating: 5, date: '2025-02-25' },
+    { id: 3, name: 'Dimas Arya', role: 'Event Organizer', text: 'Brosur festival kami jadi eye-catching banget. Banyak yang puji desainnya. Thanks Paujan!', rating: 5, date: '2025-03-15' },
+  ];
+
+  const DEFAULT_SETTINGS = {
+    siteName: 'Veltrix Portfolio',
+    cvUrl: CONFIG.CV_URL,
+    formspreeId: CONFIG.FORMSPREE_ID,
+    imgbbApiKey: CONFIG.IMGBB_API_KEY,
+    socialLinks: CONFIG.SOCIAL_LINKS,
+    owner: CONFIG.OWNER,
+  };
+
+  // =============================================
+  // HELPER FUNCTIONS
+  // =============================================
+  function getDB(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key)) || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setDB(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+  }
+
+  function getProjects() {
+    return getDB(DB_KEYS.PROJECTS) || DEFAULT_PROJECTS;
+  }
+
+  function getClients() {
+    return getDB(DB_KEYS.CLIENTS) || DEFAULT_CLIENTS;
+  }
+
+  function getTestimonials() {
+    return getDB(DB_KEYS.TESTIMONIALS) || DEFAULT_TESTIMONIALS;
+  }
+
+  function getInvoices() {
+    return getDB(DB_KEYS.INVOICES) || [];
+  }
+
+  function getContacts() {
+    return getDB(DB_KEYS.CONTACTS) || [];
+  }
+
+  function getSettings() {
+    return getDB(DB_KEYS.SETTINGS) || DEFAULT_SETTINGS;
+  }
+
+  function getChatHistory() {
+    return getDB(DB_KEYS.CHAT_HISTORY) || [];
+  }
+
+  function isLoggedIn() {
+    const user = getDB(DB_KEYS.USER);
+    return user && user.loggedIn === true;
+  }
+
+  function generateId() {
+    return Date.now().toString(36) + Math.random().toString(36).substr(2);
+  }
+
+  function formatRupiah(amount) {
+    return 'Rp ' + new Intl.NumberFormat('id-ID').format(amount);
+  }
+
+  function formatDate(dateStr) {
+    return new Date(dateStr).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  
+// =============================================
+// TOAST NOTIFICATION
+// =============================================
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  const icons = { success: 'fa-check-circle', error: 'fa-times-circle', info: 'fa-info-circle', warning: 'fa-exclamation-triangle' };
+  toast.innerHTML = `<i class="fas ${icons[type]}"></i> ${message}`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(100%)';
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+// =============================================
+// NAVIGATION
+// =============================================
+function navigateTo(page) {
+  // Hide all pages
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  // Show target page
+  const target = document.getElementById(`page-${page}`);
+  if (target) target.classList.add('active');
+  // Update hash
+  window.location.hash = page;
+  // Update nav active
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('text-blue-400'));
+  // Scroll top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Close mobile menu
+  document.getElementById('mobileMenu')?.classList.add('hidden');
+  // Check auth for dashboard
+  if (page === 'dashboard' && !isLoggedIn()) {
+    navigateTo('login');
+    showToast('Silakan login terlebih dahulu', 'warning');
+    return;
+  }
+  // Render dashboard if needed
+  if (page === 'dashboard') renderDashboard();
+}
+
+function handleHashChange() {
+  const hash = window.location.hash.replace('#', '') || 'home';
+  const allowedPages = ['home', 'projects', 'testimonials', 'contact', 'login', 'dashboard'];
+  const page = allowedPages.includes(hash) ? hash : 'home';
+  navigateTo(page);
+}
+
+// =============================================
+// THEME TOGGLE
+// =============================================
+function initTheme() {
+  const saved = getDB(DB_KEYS.THEME) || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeIcon(saved);
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  setDB(DB_KEYS.THEME, next);
+  updateThemeIcon(next);
+  showToast(`Tema ${next === 'dark' ? 'Gelap' : 'Terang'} diaktifkan`, 'info');
+}
+
+function updateThemeIcon(theme) {
+  const icon = document.getElementById('themeIcon');
+  if (icon) {
+    icon.className = theme === 'dark' ? 'fas fa-moon text-blue-400' : 'fas fa-sun text-yellow-400';
+  }
+}
+
+// =============================================
+// AUTH
+// =============================================
+function handleLogin(e) {
+  e.preventDefault();
+  const username = document.getElementById('loginUsername').value.trim();
+  const password = document.getElementById('loginPassword').value.trim();
+  const settings = getSettings();
+
+  if (username === CONFIG.ADMIN_USERNAME && password === CONFIG.ADMIN_PASSWORD) {
+    setDB(DB_KEYS.USER, { loggedIn: true, username, loginTime: new Date().toISOString() });
+    showToast('Login berhasil! Mengarahkan ke dashboard...', 'success');
+    updateUserUI();
+    setTimeout(() => navigateTo('dashboard'), 800);
+  } else {
+    showToast('Username atau password salah!', 'error');
+  }
+}
+
+function handleLogout() {
+  setDB(DB_KEYS.USER, { loggedIn: false });
+  updateUserUI();
+  showToast('Logout berhasil', 'info');
+  navigateTo('home');
+}
+
+function updateUserUI() {
+  const loggedIn = isLoggedIn();
+  const user = getDB(DB_KEYS.USER);
+  const dropdownInfo = document.getElementById('dropdownUserInfo');
+  const loginBtn = document.getElementById('dropdownLoginBtn');
+  const logoutBtn = document.getElementById('dropdownLogoutBtn');
+  const userMenuBtn = document.getElementById('userMenuBtn');
+  const dashboardNav = document.getElementById('dashboardNavLink');
+  const mobileDashboard = document.getElementById('mobileDashboardLink');
+
+  if (loggedIn && user) {
+    dropdownInfo.textContent = `Halo, ${user.username}`;
+    loginBtn.classList.add('hidden');
+    logoutBtn.classList.remove('hidden');
+    userMenuBtn.innerHTML = '<i class="fas fa-user-shield text-yellow-400"></i>';
+  } else {
+    dropdownInfo.textContent = 'Belum login';
+    loginBtn.classList.remove('hidden');
+    logoutBtn.classList.add('hidden');
+    userMenuBtn.innerHTML = '<i class="fas fa-user"></i>';
+  }
+}
+
+// User dropdown toggle
+document.addEventListener('click', function(e) {
+  const menuBtn = document.getElementById('userMenuBtn');
+  const dropdown = document.getElementById('userDropdown');
+  if (menuBtn && dropdown) {
+    if (menuBtn.contains(e.target)) {
+      dropdown.classList.toggle('hidden');
+    } else if (!dropdown.contains(e.target)) {
+      dropdown.classList.add('hidden');
+    }
+  }
+});
+
+// =============================================
+// STARS GENERATOR
+// =============================================
+function createStars() {
+  const container = document.getElementById('starsContainer');
+  if (!container) return;
+  container.innerHTML = '';
+  for (let i = 0; i < 200; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.cssText = `
+      position: absolute;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      width: ${Math.random() * 3 + 1}px;
+      height: ${star.style.width};
+      border-radius: 50%;
+      animation: twinkle ${Math.random() * 3 + 2}s ease-in-out infinite;
+      animation-delay: ${Math.random() * 5}s;
+    `;
+    container.appendChild(star);
+  }
+}
+
+// =============================================
+// TYPING EFFECT
+// =============================================
+function initTyping() {
+  const words = ['✨ Creative Designer ✨', '🌌 Poster Expert 🌌', '⭐ Logo Creator ⭐', '🚀 Brand Identity 🚀', '💎 Visual Artist 💎'];
+  let wIdx = 0, cIdx = 0, isDel = false;
+  const el = document.getElementById('typingText');
+  if (!el) return;
+
+  function type() {
+    const cur = words[wIdx];
+    if (isDel) {
+      el.textContent = cur.substring(0, cIdx - 1);
+      cIdx--;
+    } else {
+      el.textContent = cur.substring(0, cIdx + 1);
+      cIdx++;
+    }
+    if (!isDel && cIdx === cur.length) {
+      isDel = true;
+      setTimeout(type, 2000);
+      return;
+    }
+    if (isDel && cIdx === 0) {
+      isDel = false;
+      wIdx = (wIdx + 1) % words.length;
+    }
+    setTimeout(type, isDel ? 60 : 100);
+  }
+  type();
+}
+
+// =============================================
+// REVEAL OBSERVER
+// =============================================
+function initRevealObserver() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+    observer.observe(el);
+  });
+}
+
+    // =============================================
+    // RENDER PROJECTS (PUBLIC)
+    // =============================================
+    function renderPublicProjects() {
+      const grid = document.getElementById('projectsGrid');
+      if (!grid) return;
+      const projects = getProjects();
+      grid.innerHTML = projects.map(p => `
+        <div class="glass-card rounded-xl overflow-hidden cursor-pointer reveal" onclick="openProjectDetail('${p.id}')" data-category="${p.category}">
+          <img src="${p.image}" alt="${p.title}" class="w-full h-56 object-cover" onerror="this.src='https://placehold.co/400x500/3b82f6/white?text=Project'">
+          <div class="p-4">
+            <span class="text-xs text-blue-400 uppercase">${p.category}</span>
+            <h3 class="font-bold text-lg mt-1">${p.title}</h3>
+            <p class="text-gray-400 text-sm line-clamp-2">${p.desc}</p>
+            <div class="flex gap-2 mt-3">
+              <button onclick="event.stopPropagation(); shareToWA('${p.title}', '${p.desc}', '${p.image}')" class="text-green-400 hover:text-green-300 text-sm">
+                <i class="fab fa-whatsapp"></i> Share
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('noProjects')?.classList.toggle('hidden', projects.length > 0);
+    }
+
+    function filterProjects() {
+      const search = (document.getElementById('projectSearch')?.value || '').toLowerCase();
+      const category = document.getElementById('projectCategoryFilter')?.value || 'all';
+      const cards = document.querySelectorAll('#projectsGrid .glass-card');
+      let visible = 0;
+
+      cards.forEach(card => {
+        const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
+        const desc = card.querySelector('p')?.textContent.toLowerCase() || '';
+        const cat = card.dataset.category;
+        const matchSearch = title.includes(search) || desc.includes(search);
+        const matchCat = category === 'all' || cat === category;
+        const show = matchSearch && matchCat;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      document.getElementById('noProjects')?.classList.toggle('hidden', visible > 0);
+    }
+
+    function openProjectDetail(id) {
+      const projects = getProjects();
+      const project = projects.find(p => p.id == id);
+      if (!project) return;
+
+      const modal = document.getElementById('modalOverlay');
+      const content = document.getElementById('modalContent');
+      content.innerHTML = `
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-xl font-bold">${project.title}</h3>
+          <button onclick="closeModal()" class="text-2xl text-gray-400 hover:text-white">&times;</button>
+        </div>
+        <img src="${project.image}" class="w-full rounded-xl mb-4" onerror="this.src='https://placehold.co/800x600/3b82f6/white?text=Project'">
+        <p class="text-gray-300 mb-2">${project.desc}</p>
+        <p class="text-sm text-gray-500">Kategori: ${project.category} | Status: ${project.status} | ${formatDate(project.date)}</p>
+        <div class="flex gap-2 mt-4">
+          <button onclick="shareToWA('${project.title}', '${project.desc}', '${project.image}')" class="btn-success px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+            <i class="fab fa-whatsapp"></i> Share ke WA
+          </button>
+          <button onclick="closeModal()" class="btn-outline px-4 py-2 rounded-xl text-sm">Tutup</button>
+        </div>
+      `;
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay')?.classList.remove('active');
+    }
+
+    function shareToWA(title, desc, image) {
+      const text = `✨ *${title}*%0A%0A${desc}%0A%0A🖼️ Lihat portfolio lengkap: ${window.location.href}%0A📱 Hubungi: +62 ${CONFIG.OWNER.wa}`;
+      window.open(`https://wa.me/${CONFIG.OWNER.wa}?text=${text}`, '_blank');
+    }
+
+    // =============================================
+    // RENDER TESTIMONIALS (PUBLIC)
+    // =============================================
+    function renderPublicTestimonials() {
+      const grid = document.getElementById('testimonialsGrid');
+      if (!grid) return;
+      const testimonials = getTestimonials();
+      grid.innerHTML = testimonials.map(t => `
+        <div class="glass-card p-6 rounded-xl reveal">
+          <div class="flex items-center gap-2 mb-3">
+            ${Array(5).fill(0).map((_, i) => `<i class="fas fa-star ${i < t.rating ? 'text-yellow-400' : 'text-gray-600'}"></i>`).join('')}
+          </div>
+          <p class="text-gray-300 text-sm mb-4 italic">"${t.text}"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold">
+              ${t.name.charAt(0)}
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm">${t.name}</h4>
+              <p class="text-gray-400 text-xs">${t.role}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =============================================
+    // CONTACT FORM
+    // =============================================
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+      const contact = {
+        id: generateId(),
+        name: formData.get('name'),
+        email: formData.get('email'),
+        subject: formData.get('subject'),
+        message: formData.get('message'),
+        date: new Date().toISOString(),
+        read: false,
+      };
+
+      // Save to local DB
+      const contacts = getContacts();
+      contacts.push(contact);
+      setDB(DB_KEYS.CONTACTS, contacts);
+
+      // Try Formspree if configured
+      const settings = getSettings();
+      if (settings.formspreeId && settings.formspreeId !== 'FORMSPREE_ID_LO') {
+        fetch(`https://formspree.io/f/${settings.formspreeId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(contact),
+        }).then(() => {
+          showToast('Pesan terkirim! Saya akan merespon dalam 24 jam.', 'success');
+        }).catch(() => {
+          showToast('Pesan tersimpan di database lokal. Saya akan cek secara berkala.', 'info');
+        });
+      } else {
+        showToast('Pesan tersimpan! (Setup Formspree untuk kirim email otomatis)', 'info');
+      }
+
+      form.reset();
+    }
+
+    // =============================================
+    // DOWNLOAD CV
+    // =============================================
+    function downloadCV() {
+      const settings = getSettings();
+      const cvUrl = settings.cvUrl || CONFIG.CV_URL;
+      if (cvUrl && cvUrl !== 'https://drive.google.com/uc?export=download&id=CV_FILE_ID_LO') {
+        window.open(cvUrl, '_blank');
+        showToast('Mendownload CV...', 'info');
+      } else {
+        showToast('CV belum diupload. Admin bisa upload di Dashboard > Settings.', 'warning');
+      }
+    }
+
+    // =============================================
+    // AI CHAT (SIMULASI KEYWORD MATCHING)
+    // =============================================
+    const aiKnowledge = {
+      'harga': '💎 Harga desain: Poster mulai Rp150.000, Logo mulai Rp200.000, Brosur mulai Rp100.000. Paket Pro Rp350.000, Enterprise Rp500.000. Konsultasi gratis!',
+      'poster': '🎨 Desain poster mulai Rp150.000. Termasuk 2x revisi, file JPG/PNG/PDF resolusi 300dpi. Proses 2-3 hari kerja.',
+      'logo': '⭐ Desain logo mulai Rp200.000 dengan 3 konsep awal + 3x revisi. File source AI/PSD/EPS siap pakai. Proses 3-5 hari.',
+      'brosur': '📄 Pamflet/brosur mulai Rp100.000 untuk A5 bolak-balik. Include file cetak resolusi 300dpi. Bisa custom ukuran.',
+      'branding': '🚀 Paket branding lengkap: Logo + Kartu Nama + Kop Surat + Brand Guide mulai Rp750.000.',
+      'kontak': '📱 Hubungi: WhatsApp +62 831-7108-1845 atau IG @ramzuyz_jpeg. Fast response 24 jam!',
+      'wa': '📞 WhatsApp: +62 831-7108-1845. Fast response! Langsung klik untuk chat.',
+      'whatsapp': '📞 WhatsApp: +62 831-7108-1845. Silakan hubungi kapan saja!',
+      'instagram': '📸 Instagram: @ramzuyz_jpeg. Follow untuk lihat portfolio & behind the scene!',
+      'order': '🛒 Cara order: 1) Chat via WA/IG, 2) Brief kebutuhan, 3) DP 50%, 4) Desain dikerjakan, 5) Revisi, 6) Pelunasan, 7) File final diberikan.',
+      'waktu': '⏱️ Estimasi: Poster 2-3 hari, Logo 3-5 hari, Brosur 1-2 hari, Branding 5-7 hari. Ada opsi Express 1 hari dengan biaya tambahan.',
+      'revisi': '🔄 Setiap paket include 2-3x revisi gratis. Revisi tambahan Rp25.000 per poin. Revisi mayor (ganti konsep) 50% dari harga.',
+      'skill': '✨ Spesialisasi: Poster Design (95%), Pamflet (97%), Logo Design (91%), Brand Identity (89%), Typography (93%).',
+      'pengalaman': '🌟 5+ tahun pengalaman di industri kreatif. 127+ project selesai, 97% kepuasan klien, kolaborasi di 15+ kota.',
+      'portfolio': '🌌 Portfolio: poster, logo, branding, brosur, social media kit. Lihat di tab Projects atau klik #projects.',
+      'file': '📁 Format output: JPG, PNG, PDF, AI, PSD, EPS. Siap cetak 300dpi. Bisa request format tambahan.',
+      'pembayaran': '💳 Pembayaran via: Transfer Bank (BCA/Mandiri), GoPay, OVO, Dana. DP 50% di awal, pelunasan setelah final.',
+      'hai': '🌠 Hai! Selamat datang di Veltrix Galaxy Portfolio. Ada yang bisa saya bantu? Coba tanya: harga, cara order, atau portfolio!',
+      'halo': '✨ Halo! Saya Veltrix AI asisten virtual Paujan. Mau tanya apa nih?',
+      'help': '💡 Kamu bisa tanya: harga desain, cara order, waktu pengerjaan, revisi, pembayaran, atau portfolio.',
+      'makasih': '💫 Sama-sama! Senang bisa membantu. Jangan ragu untuk hubungi lagi ya! ⭐',
+      'terima kasih': '💫 Sama-sama! Kalau ada pertanyaan lain, tanya aja. Sukses selalu! ⭐',
+      'testimoni': '⭐ Client puas: 97% satisfaction rate. Cek tab Testimonials untuk baca review mereka!',
+      'garansi': '🛡️ Garansi kepuasan! Kalau tidak puas dengan hasil desain, bisa revisi sampai sesuai. Uang kembali jika tidak cocok.',
+    };
+
+    function getAIResponse(msg) {
+      const lower = msg.toLowerCase();
+      // Check multi-keyword
+      for (const [key, resp] of Object.entries(aiKnowledge)) {
+        if (lower.includes(key)) return resp;
+      }
+      // Check short greetings
+      if (lower.match(/^(hi|hey|hello|yo|tes|test|p)$/)) return aiKnowledge['hai'];
+      return '🌌 Maaf, saya tidak mengerti. Coba tanya tentang: harga, cara order, waktu pengerjaan, revisi, portfolio, atau pembayaran. Ketik "help" untuk lihat opsi.';
+    }
+
+    function initAIChat() {
+      const chatMessages = document.getElementById('aiChatMessages');
+      const history = getChatHistory();
+      if (history.length > 0) {
+        chatMessages.innerHTML = history.map(h =>
+          h.type === 'ai'
+            ? `<div class="ai-message">${h.text}</div>`
+            : `<div class="user-message">${h.text}</div>`
+        ).join('');
+      } else {
+        chatMessages.innerHTML = `<div class="ai-message">🌌 Halo! Saya Veltrix AI asisten virtual Paujan. Tanyakan tentang:<br>• Harga & Paket desain<br>• Cara order / kontak<br>• Portfolio & pengalaman<br>• Proses & waktu pengerjaan<br>Ketik "help" untuk lihat semua opsi.</div>`;
+      }
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function sendAIMessage() {
+      const input = document.getElementById('aiChatInput');
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      const chatMessages = document.getElementById('aiChatMessages');
+      // Add user message
+      chatMessages.innerHTML += `<div class="user-message">${userText}</div>`;
+      input.value = '';
+
+      // Add typing indicator
+      const typingId = 'typing-' + Date.now();
+      chatMessages.innerHTML += `<div class="ai-message" id="${typingId}"><i class="fas fa-spinner fa-spin"></i> Mengetik...</div>`;
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Simulate delay
+      setTimeout(() => {
+        const typingEl = document.getElementById(typingId);
+        if (typingEl) typingEl.remove();
+        const response = getAIResponse(userText);
+        chatMessages.innerHTML += `<div class="ai-message">${response}</div>`;
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // Save history
+        const history = getChatHistory();
+        history.push({ type: 'user', text: userText });
+        history.push({ type: 'ai', text: response });
+        if (history.length > 50) history.splice(0, history.length - 50);
+        setDB(DB_KEYS.CHAT_HISTORY, history);
+      }, 600 + Math.random() * 800);
+    }
+
+    function resetAIChat() {
+      setDB(DB_KEYS.CHAT_HISTORY, []);
+      document.getElementById('aiChatMessages').innerHTML = '';
+      initAIChat();
+      showToast('Chat history direset', 'info');
+    }
+
+    // =============================================
+    // DASHBOARD RENDER
+    // =============================================
+    function renderDashboard() {
+      if (!isLoggedIn()) return;
+      const user = getDB(DB_KEYS.USER);
+      document.getElementById('dashboardUsername').textContent = user?.username || 'Admin';
+
+      // Stats
+      const projects = getProjects();
+      const clients = getClients();
+      const testimonials = getTestimonials();
+      const invoices = getInvoices();
+      const contacts = getContacts();
+
+      const totalIncome = invoices.reduce((sum, inv) => sum + (inv.total || 0), 0);
+      const unreadContacts = contacts.filter(c => !c.read).length;
+
+      document.getElementById('dashboardStats').innerHTML = `
+        <div class="stat-card"><i class="fas fa-folder text-3xl text-blue-400 mb-2"></i><h3 class="text-3xl font-black">${projects.length}</h3><p class="text-xs text-gray-400">Total Project</p></div>
+        <div class="stat-card"><i class="fas fa-users text-3xl text-purple-400 mb-2"></i><h3 class="text-3xl font-black">${clients.length}</h3><p class="text-xs text-gray-400">Total Client</p></div>
+        <div class="stat-card"><i class="fas fa-money-bill text-3xl text-green-400 mb-2"></i><h3 class="text-xl font-black">${formatRupiah(totalIncome)}</h3><p class="text-xs text-gray-400">Total Income</p></div>
+        <div class="stat-card"><i class="fas fa-envelope text-3xl text-yellow-400 mb-2"></i><h3 class="text-3xl font-black">${unreadContacts}</h3><p class="text-xs text-gray-400">Pesan Belum Dibaca</p></div>
+      `;
+
+      // Default tab
+      switchDashboardTab('projects');
+    }
+
+    function switchDashboardTab(tab) {
+  // Update tab buttons
+  document.querySelectorAll('#dashboardTabs button').forEach(btn => {
+    btn.classList.remove('btn-primary', 'active');
+    btn.classList.add('btn-outline');
+    if (btn.dataset.tab === tab) {
+      btn.classList.remove('btn-outline');
+      btn.classList.add('btn-primary', 'active');
+    }
+  });
+
+  const content = document.getElementById('dashboardContent');
+  switch (tab) {
+    case 'projects':
+      renderDashboardProjects(content);
+      break;
+    case 'clients':
+      renderDashboardClients(content);
+      break;
+    case 'timeline':
+      renderDashboardTimeline(content);
+      break;
+    case 'testimonials':
+      renderDashboardTestimonials(content);
+      break;
+    case 'invoices':
+      renderDashboardInvoices(content);
+      break;
+    case 'income':
+      renderDashboardIncome(content);
+      break;
+    case 'settings':
+      renderDashboardSettings(content);
+      break;
+  }
+}
+
+function renderDashboardProjects(container) {
+  const projects = getProjects();
+  container.innerHTML = `
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-lg font-bold">📂 Manajemen Project</h3>
+      <button onclick="showAddProjectForm()" class="btn-primary px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+        <i class="fas fa-plus"></i> Tambah Project
+      </button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead><tr><th>Gambar</th><th>Judul</th><th>Kategori</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${projects.map(p => `
+            <tr>
+              <td><img src="${p.image}" class="w-12 h-12 rounded-lg object-cover" onerror="this.src='https://placehold.co/100/3b82f6/white'"></td>
+              <td class="font-medium">${p.title}</td>
+              <td><span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded-full">${p.category}</span></td>
+              <td><span class="text-xs px-2 py-1 rounded-full ${p.status === 'done' ? 'bg-green-500/20 text-green-400' : p.status === 'ongoing' ? 'bg-yellow-500/20 text-yellow-400' : 'bg-gray-500/20 text-gray-400'}">${p.status}</span></td>
+              <td class="text-sm text-gray-400">${formatDate(p.date)}</td>
+              <td>
+                <div class="flex gap-1">
+                  <button onclick="editProject('${p.id}')" class="text-blue-400 hover:text-blue-300 text-sm"><i class="fas fa-edit"></i></button>
+                  <button onclick="deleteProject('${p.id}')" class="text-red-400 hover:text-red-300 text-sm"><i class="fas fa-trash"></i></button>
+                </div>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderDashboardClients(container) {
+  const clients = getClients();
+  container.innerHTML = `
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-lg font-bold">👥 Client Manager</h3>
+      <button onclick="showAddClientForm()" class="btn-primary px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+        <i class="fas fa-plus"></i> Tambah Client
+      </button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead><tr><th>Nama</th><th>WA</th><th>Email</th><th>Project</th><th>Total</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${clients.map(c => `
+            <tr>
+              <td class="font-medium">${c.name}</td>
+              <td><a href="https://wa.me/${c.wa}" target="_blank" class="text-green-400">${c.wa}</a></td>
+              <td class="text-sm">${c.email}</td>
+              <td>${c.project}</td>
+              <td class="font-semibold">${formatRupiah(c.total)}</td>
+              <td class="text-sm text-gray-400">${formatDate(c.date)}</td>
+              <td>
+                <button onclick="deleteClient('${c.id}')" class="text-red-400 hover:text-red-300"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderDashboardTimeline(container) {
+  const projects = getProjects();
+  const statuses = ['pending', 'ongoing', 'revision', 'done'];
+  const statusLabels = { pending: '📋 Pending', ongoing: '🔄 Ongoing', revision: '✏️ Revision', done: '✅ Done' };
+
+  container.innerHTML = `
+    <h3 class="text-lg font-bold mb-4">📅 Project Timeline</h3>
+    <div class="grid md:grid-cols-4 gap-4">
+      ${statuses.map(status => `
+        <div class="kanban-column" data-status="${status}">
+          <h4 class="font-semibold mb-3 text-sm">${statusLabels[status]} <span class="text-gray-400 text-xs">(${projects.filter(p => p.status === status).length})</span></h4>
+          <div class="kanban-dropzone" data-status="${status}">
+            ${projects.filter(p => p.status === status).map(p => `
+              <div class="kanban-card" draggable="true" data-id="${p.id}" ondragstart="handleDragStart(event)" ondragend="handleDragEnd(event)">
+                <p class="font-medium text-sm">${p.title}</p>
+                <p class="text-xs text-gray-400 mt-1">${p.category} • ${formatDate(p.date)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  // Setup drop zones
+  document.querySelectorAll('.kanban-dropzone').forEach(zone => {
+    zone.addEventListener('dragover', e => e.preventDefault());
+    zone.addEventListener('drop', function(e) {
+      e.preventDefault();
+      const projectId = e.dataTransfer.getData('text/plain');
+      const newStatus = this.dataset.status;
+      updateProjectStatus(projectId, newStatus);
+    });
+  });
+}
+
+function handleDragStart(e) {
+  e.dataTransfer.setData('text/plain', e.target.dataset.id);
+  e.target.style.opacity = '0.5';
+}
+
+function handleDragEnd(e) {
+  e.target.style.opacity = '1';
+}
+
+function updateProjectStatus(id, newStatus) {
+  const projects = getProjects();
+  const idx = projects.findIndex(p => p.id == id);
+  if (idx !== -1) {
+    projects[idx].status = newStatus;
+    setDB(DB_KEYS.PROJECTS, projects);
+    renderDashboardTimeline(document.getElementById('dashboardContent'));
+    renderPublicProjects();
+    showToast('Status project diperbarui!', 'success');
+  }
+}
+
+function renderDashboardTestimonials(container) {
+  const testimonials = getTestimonials();
+  container.innerHTML = `
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-lg font-bold">⭐ Testimoni Manager</h3>
+      <button onclick="showAddTestimonialForm()" class="btn-primary px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+        <i class="fas fa-plus"></i> Tambah Testimoni
+      </button>
+    </div>
+    <div class="grid md:grid-cols-2 gap-4">
+      ${testimonials.map(t => `
+        <div class="glass-card p-4 rounded-xl">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="font-semibold">${t.name}</h4>
+              <p class="text-xs text-gray-400">${t.role}</p>
+            </div>
+            <button onclick="deleteTestimonial('${t.id}')" class="text-red-400 hover:text-red-300"><i class="fas fa-trash"></i></button>
+          </div>
+          <div class="flex gap-1 my-2">${Array(5).fill(0).map((_, i) => `<i class="fas fa-star ${i < t.rating ? 'text-yellow-400' : 'text-gray-600'} text-sm"></i>`).join('')}</div>
+          <p class="text-gray-300 text-sm italic">"${t.text}"</p>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderDashboardInvoices(container) {
+  const invoices = getInvoices();
+  container.innerHTML = `
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-lg font-bold">💰 Invoice Generator</h3>
+      <button onclick="showAddInvoiceForm()" class="btn-primary px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+        <i class="fas fa-plus"></i> Buat Invoice
+      </button>
+    </div>
+    ${invoices.length === 0 ? '<p class="text-gray-400 text-center py-8">Belum ada invoice. Buat invoice pertama!</p>' : `
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead><tr><th>No</th><th>Client</th><th>Project</th><th>Total</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${invoices.map(inv => `
+            <tr>
+              <td class="text-sm">#${inv.invoiceNumber}</td>
+              <td class="font-medium">${inv.clientName}</td>
+              <td>${inv.projectTitle}</td>
+              <td class="font-semibold">${formatRupiah(inv.total)}</td>
+              <td><span class="text-xs px-2 py-1 rounded-full ${inv.paid ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}">${inv.paid ? 'Lunas' : 'Belum'}</span></td>
+              <td class="text-sm text-gray-400">${formatDate(inv.date)}</td>
+              <td>
+                <div class="flex gap-1">
+                  <button onclick="downloadInvoice('${inv.id}')" class="text-blue-400 hover:text-blue-300 text-sm"><i class="fas fa-download"></i></button>
+                  <button onclick="toggleInvoicePaid('${inv.id}')" class="text-green-400 hover:text-green-300 text-sm"><i class="fas fa-check"></i></button>
+                  <button onclick="deleteInvoice('${inv.id}')" class="text-red-400 hover:text-red-300 text-sm"><i class="fas fa-trash"></i></button>
+                </div>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>`}
+  `;
+}
+
+function renderDashboardIncome(container) {
+  const invoices = getInvoices();
+  const monthlyIncome = {};
+  invoices.forEach(inv => {
+    const month = inv.date.substring(0, 7);
+    monthlyIncome[month] = (monthlyIncome[month] || 0) + inv.total;
+  });
+
+  const sortedMonths = Object.keys(monthlyIncome).sort().slice(-12);
+  const totalIncome = invoices.reduce((sum, inv) => sum + inv.total, 0);
+  const paidIncome = invoices.filter(inv => inv.paid).reduce((sum, inv) => sum + inv.total, 0);
+  const pendingIncome = totalIncome - paidIncome;
+
+  container.innerHTML = `
+    <h3 class="text-lg font-bold mb-4">📊 Grafik Pendapatan</h3>
+    <div class="grid grid-cols-3 gap-4 mb-6">
+      <div class="stat-card"><h4 class="text-sm text-gray-400">Total</h4><p class="text-2xl font-bold">${formatRupiah(totalIncome)}</p></div>
+      <div class="stat-card"><h4 class="text-sm text-gray-400">Lunas</h4><p class="text-2xl font-bold text-green-400">${formatRupiah(paidIncome)}</p></div>
+      <div class="stat-card"><h4 class="text-sm text-gray-400">Pending</h4><p class="text-2xl font-bold text-red-400">${formatRupiah(pendingIncome)}</p></div>
+    </div>
+    <div class="space-y-3">
+      ${sortedMonths.map(month => {
+        const maxIncome = Math.max(...Object.values(monthlyIncome), 1);
+        const barWidth = (monthlyIncome[month] / maxIncome) * 100;
+        return `
+          <div class="flex items-center gap-3">
+            <span class="text-sm text-gray-400 w-24">${month}</span>
+            <div class="flex-1 bg-gray-700 rounded-full h-6 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center px-2 text-xs font-semibold" style="width:${barWidth}%">
+                ${barWidth > 15 ? formatRupiah(monthlyIncome[month]) : ''}
+              </div>
+            </div>
+            ${barWidth <= 15 ? `<span class="text-xs text-gray-400">${formatRupiah(monthlyIncome[month])}</span>` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderDashboardSettings(container) {
+  const settings = getSettings();
+  container.innerHTML = `
+    <h3 class="text-lg font-bold mb-4">⚙️ Pengaturan</h3>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="space-y-4">
+        <h4 class="font-semibold text-blue-400">🔌 API & Integrasi</h4>
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">Formspree ID</label>
+          <input type="text" id="settingFormspreeId" class="input-field" value="${settings.formspreeId}" placeholder="FORMSPREE_ID_LO">
+        </div>
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">ImgBB API Key</label>
+          <input type="text" id="settingImgbbKey" class="input-field" value="${settings.imgbbApiKey}" placeholder="IMGBB_API_KEY_LO">
+        </div>
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">URL CV Download</label>
+          <input type="text" id="settingCvUrl" class="input-field" value="${settings.cvUrl}" placeholder="URL file CV">
+        </div>
+      </div>
+      <div class="space-y-4">
+        <h4 class="font-semibold text-blue-400">👤 Info Owner</h4>
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">Nama</label>
+          <input type="text" id="settingOwnerName" class="input-field" value="${settings.owner.name}">
+        </div>
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">WhatsApp</label>
+          <input type="text" id="settingOwnerWa" class="input-field" value="${settings.owner.wa}">
+        </div>
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">Instagram</label>
+          <input type="text" id="settingOwnerIg" class="input-field" value="${settings.owner.ig}">
+        </div>
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">Email</label>
+          <input type="text" id="settingOwnerEmail" class="input-field" value="${settings.owner.email}">
+        </div>
+      </div>
+      <div class="space-y-4">
+        <h4 class="font-semibold text-blue-400">🔗 Social Links</h4>
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">Figma</label>
+          <input type="text" id="settingFigma" class="input-field" value="${settings.socialLinks.figma}">
+        </div>
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">Behance</label>
+          <input type="text" id="settingBehance" class="input-field" value="${settings.socialLinks.behance}">
+        </div>
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">Dribbble</label>
+          <input type="text" id="settingDribbble" class="input-field" value="${settings.socialLinks.dribbble}">
+        </div>
+      </div>
+    </div>
+    <button onclick="saveSettings()" class="btn-primary px-6 py-3 rounded-xl mt-6 flex items-center gap-2">
+      <i class="fas fa-save"></i> Simpan Pengaturan
+    </button>
+  `;
+}
+
+function saveSettings() {
+  const settings = {
+    formspreeId: document.getElementById('settingFormspreeId')?.value || '',
+    imgbbApiKey: document.getElementById('settingImgbbKey')?.value || '',
+    cvUrl: document.getElementById('settingCvUrl')?.value || '',
+    owner: {
+      name: document.getElementById('settingOwnerName')?.value || '',
+      wa: document.getElementById('settingOwnerWa')?.value || '',
+      ig: document.getElementById('settingOwnerIg')?.value || '',
+      email: document.getElementById('settingOwnerEmail')?.value || '',
+    },
+    socialLinks: {
+      figma: document.getElementById('settingFigma')?.value || '',
+      behance: document.getElementById('settingBehance')?.value || '',
+      dribbble: document.getElementById('settingDribbble')?.value || '',
+      instagram: 'https://instagram.com/' + (document.getElementById('settingOwnerIg')?.value || ''),
+    },
+    siteName: 'Veltrix Portfolio',
+  };
+  setDB(DB_KEYS.SETTINGS, settings);
+  showToast('Pengaturan berhasil disimpan!', 'success');
+}
+
+    // =============================================
+    // CRUD OPERATIONS
+    // =============================================
+    function showAddProjectForm() {
+      const modal = document.getElementById('modalOverlay');
+      const content = document.getElementById('modalContent');
+      content.innerHTML = `
+        <h3 class="text-xl font-bold mb-4">📂 Tambah Project</h3>
+        <form id="projectForm" onsubmit="saveProject(event)" class="space-y-3">
+          <input type="hidden" name="id" value="">
+          <input type="text" name="title" class="input-field" placeholder="Judul project" required>
+          <select name="category" class="input-field" required>
+            <option value="">Pilih kategori</option>
+            <option value="poster">Poster</option>
+            <option value="logo">Logo</option>
+            <option value="branding">Branding</option>
+            <option value="brosur">Brosur</option>
+          </select>
+          <textarea name="desc" class="input-field" placeholder="Deskripsi project"></textarea>
+          <input type="text" name="image" class="input-field" placeholder="URL gambar (atau upload)">
+          <input type="file" id="imageUpload" accept="image/*" onchange="uploadImageToImgbB(this)" class="input-field">
+          <select name="status" class="input-field">
+            <option value="pending">📋 Pending</option>
+            <option value="ongoing">🔄 Ongoing</option>
+            <option value="revision">✏️ Revision</option>
+            <option value="done">✅ Done</option>
+          </select>
+          <input type="date" name="date" class="input-field" value="${new Date().toISOString().split('T')[0]}">
+          <div class="flex gap-2">
+            <button type="submit" class="btn-primary flex-1 py-3 rounded-xl"><i class="fas fa-save mr-2"></i>Simpan</button>
+            <button type="button" onclick="closeModal()" class="btn-outline px-4 py-3 rounded-xl">Batal</button>
+          </div>
+        </form>
+      `;
+      modal.classList.add('active');
+    }
+
+    function editProject(id) {
+      const projects = getProjects();
+      const project = projects.find(p => p.id == id);
+      if (!project) return;
+
+      const modal = document.getElementById('modalOverlay');
+      const content = document.getElementById('modalContent');
+      content.innerHTML = `
+        <h3 class="text-xl font-bold mb-4">✏️ Edit Project</h3>
+        <form id="projectForm" onsubmit="saveProject(event)" class="space-y-3">
+          <input type="hidden" name="id" value="${project.id}">
+          <input type="text" name="title" class="input-field" value="${project.title}" required>
+          <select name="category" class="input-field" required>
+            <option value="poster" ${project.category === 'poster' ? 'selected' : ''}>Poster</option>
+            <option value="logo" ${project.category === 'logo' ? 'selected' : ''}>Logo</option>
+            <option value="branding" ${project.category === 'branding' ? 'selected' : ''}>Branding</option>
+            <option value="brosur" ${project.category === 'brosur' ? 'selected' : ''}>Brosur</option>
+          </select>
+          <textarea name="desc" class="input-field">${project.desc}</textarea>
+          <input type="text" name="image" class="input-field" value="${project.image}">
+          <select name="status" class="input-field">
+            <option value="pending" ${project.status === 'pending' ? 'selected' : ''}>📋 Pending</option>
+            <option value="ongoing" ${project.status === 'ongoing' ? 'selected' : ''}>🔄 Ongoing</option>
+            <option value="revision" ${project.status === 'revision' ? 'selected' : ''}>✏️ Revision</option>
+            <option value="done" ${project.status === 'done' ? 'selected' : ''}>✅ Done</option>
+          </select>
+          <input type="date" name="date" class="input-field" value="${project.date}">
+          <div class="flex gap-2">
+            <button type="submit" class="btn-primary flex-1 py-3 rounded-xl"><i class="fas fa-save mr-2"></i>Update</button>
+            <button type="button" onclick="closeModal()" class="btn-outline px-4 py-3 rounded-xl">Batal</button>
+          </div>
+        </form>
+      `;
+      modal.classList.add('active');
+    }
+
+    function saveProject(e) {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+      const id = formData.get('id');
+      const projects = getProjects();
+
+      const projectData = {
+        id: id || generateId(),
+        title: formData.get('title'),
+        category: formData.get('category'),
+        desc: formData.get('desc'),
+        image: formData.get('image') || 'https://placehold.co/400x500/3b82f6/white?text=Project',
+        status: formData.get('status'),
+        date: formData.get('date'),
+      };
+
+      if (id) {
+        const idx = projects.findIndex(p => p.id == id);
+        if (idx !== -1) projects[idx] = projectData;
+      } else {
+        projects.unshift(projectData);
+      }
+
+      setDB(DB_KEYS.PROJECTS, projects);
+      closeModal();
+      renderPublicProjects();
+      renderDashboardProjects(document.getElementById('dashboardContent'));
+      showToast('Project berhasil disimpan!', 'success');
+    }
+
+    function deleteProject(id) {
+      if (!confirm('Yakin hapus project ini?')) return;
+      const projects = getProjects().filter(p => p.id != id);
+      setDB(DB_KEYS.PROJECTS, projects);
+      renderPublicProjects();
+      renderDashboardProjects(document.getElementById('dashboardContent'));
+      showToast('Project dihapus', 'warning');
+    }
+
+    async function uploadImageToImgbB(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const settings = getSettings();
+      if (!settings.imgbbApiKey || settings.imgbbApiKey === 'IMGBB_API_KEY_LO') {
+        showToast('Setup ImgBB API Key di Settings terlebih dahulu', 'warning');
+        return;
+      }
+
+      showToast('Mengupload gambar...', 'info');
+      const formData = new FormData();
+      formData.append('image', file);
+
+      try {
+        const res = await fetch(`https://api.imgbb.com/1/upload?key=${settings.imgbbApiKey}`, {
+          method: 'POST',
+          body: formData,
+        });
+        const data = await res.json();
+        if (data.success) {
+          const url = data.data.url;
+          const imgInput = document.querySelector('input[name="image"]');
+          if (imgInput) imgInput.value = url;
+          showToast('Gambar berhasil diupload!', 'success');
+        } else {
+          showToast('Upload gagal. Cek API key.', 'error');
+        }
+      } catch (err) {
+        showToast('Upload error: ' + err.message, 'error');
+      }
+    }
+
+    function showAddClientForm() {
+      const modal = document.getElementById('modalOverlay');
+      const content = document.getElementById('modalContent');
+      content.innerHTML = `
+        <h3 class="text-xl font-bold mb-4">👥 Tambah Client</h3>
+        <form onsubmit="saveClient(event)" class="space-y-3">
+          <input type="text" name="name" class="input-field" placeholder="Nama client" required>
+          <input type="text" name="wa" class="input-field" placeholder="Nomor WA" required>
+          <input type="email" name="email" class="input-field" placeholder="Email">
+          <input type="text" name="project" class="input-field" placeholder="Project dikerjakan">
+          <input type="number" name="total" class="input-field" placeholder="Total bayaran" required>
+          <input type="date" name="date" class="input-field" value="${new Date().toISOString().split('T')[0]}">
+          <div class="flex gap-2">
+            <button type="submit" class="btn-primary flex-1 py-3 rounded-xl">Simpan</button>
+            <button type="button" onclick="closeModal()" class="btn-outline px-4 py-3 rounded-xl">Batal</button>
+          </div>
+        </form>
+      `;
+      modal.classList.add('active');
+    }
+
+    function saveClient(e) {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+      const clients = getClients();
+      clients.push({
+        id: generateId(),
+        name: formData.get('name'),
+        wa: formData.get('wa'),
+        email: formData.get('email'),
+        project: formData.get('project'),
+        total: parseInt(formData.get('total')),
+        date: formData.get('date'),
+      });
+      setDB(DB_KEYS.CLIENTS, clients);
+      closeModal();
+      renderDashboardClients(document.getElementById('dashboardContent'));
+      showToast('Client berhasil ditambahkan!', 'success');
+    }
+
+    function deleteClient(id) {
+      if (!confirm('Yakin hapus client ini?')) return;
+      const clients = getClients().filter(c => c.id != id);
+      setDB(DB_KEYS.CLIENTS, clients);
+      renderDashboardClients(document.getElementById('dashboardContent'));
+      showToast('Client dihapus', 'warning');
+    }
+
+    function showAddTestimonialForm() {
+      const modal = document.getElementById('modalOverlay');
+      const content = document.getElementById('modalContent');
+      content.innerHTML = `
+        <h3 class="text-xl font-bold mb-4">⭐ Tambah Testimoni</h3>
+        <form onsubmit="saveTestimonial(event)" class="space-y-3">
+          <input type="text" name="name" class="input-field" placeholder="Nama client" required>
+          <input type="text" name="role" class="input-field" placeholder="Jabatan/role">
+          <textarea name="text" class="input-field" placeholder="Isi testimoni" required></textarea>
+          <select name="rating" class="input-field" required>
+            <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+            <option value="4">⭐⭐⭐⭐ (4)</option>
+            <option value="3">⭐⭐⭐ (3)</option>
+          </select>
+          <div class="flex gap-2">
+            <button type="submit" class="btn-primary flex-1 py-3 rounded-xl">Simpan</button>
+            <button type="button" onclick="closeModal()" class="btn-outline px-4 py-3 rounded-xl">Batal</button>
+          </div>
+        </form>
+      `;
+      modal.classList.add('active');
+    }
+
+    function saveTestimonial(e) {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+      const testimonials = getTestimonials();
+      testimonials.push({
+        id: generateId(),
+        name: formData.get('name'),
+        role: formData.get('role'),
+        text: formData.get('text'),
+        rating: parseInt(formData.get('rating')),
+        date: new Date().toISOString().split('T')[0],
+      });
+      setDB(DB_KEYS.TESTIMONIALS, testimonials);
+      closeModal();
+      renderPublicTestimonials();
+      renderDashboardTestimonials(document.getElementById('dashboardContent'));
+      showToast('Testimoni berhasil ditambahkan!', 'success');
+    }
+
+    function deleteTestimonial(id) {
+      if (!confirm('Yakin hapus testimoni ini?')) return;
+      const testimonials = getTestimonials().filter(t => t.id != id);
+      setDB(DB_KEYS.TESTIMONIALS, testimonials);
+      renderPublicTestimonials();
+      renderDashboardTestimonials(document.getElementById('dashboardContent'));
+      showToast('Testimoni dihapus', 'warning');
+    }
+
+    function showAddInvoiceForm() {
+      const modal = document.getElementById('modalOverlay');
+      const content = document.getElementById('modalContent');
+      content.innerHTML = `
+        <h3 class="text-xl font-bold mb-4">💰 Buat Invoice</h3>
+        <form onsubmit="saveInvoice(event)" class="space-y-3">
+          <input type="text" name="clientName" class="input-field" placeholder="Nama client" required>
+          <input type="text" name="projectTitle" class="input-field" placeholder="Judul project" required>
+          <input type="number" name="total" class="input-field" placeholder="Total biaya" required>
+          <textarea name="items" class="input-field" placeholder="Rincian item (opsional)">Desain grafis profesional</textarea>
+          <input type="date" name="date" class="input-field" value="${new Date().toISOString().split('T')[0]}">
+          <div class="flex gap-2">
+            <button type="submit" class="btn-primary flex-1 py-3 rounded-xl">Buat Invoice</button>
+            <button type="button" onclick="closeModal()" class="btn-outline px-4 py-3 rounded-xl">Batal</button>
+          </div>
+        </form>
+      `;
+      modal.classList.add('active');
+    }
+
+    function saveInvoice(e) {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+      const invoices = getInvoices();
+      const newInvoice = {
+        id: generateId(),
+        invoiceNumber: 'INV-' + new Date().getFullYear() + '-' + String(invoices.length + 1).padStart(3, '0'),
+        clientName: formData.get('clientName'),
+        projectTitle: formData.get('projectTitle'),
+        total: parseInt(formData.get('total')),
+        items: formData.get('items'),
+        date: formData.get('date'),
+        paid: false,
+      };
+      invoices.push(newInvoice);
+      setDB(DB_KEYS.INVOICES, invoices);
+      closeModal();
+      renderDashboardInvoices(document.getElementById('dashboardContent'));
+      showToast('Invoice berhasil dibuat!', 'success');
+    }
+
+    function downloadInvoice(id) {
+      const invoices = getInvoices();
+      const inv = invoices.find(i => i.id == id);
+      if (!inv) return;
+
+      const settings = getSettings();
+      const invoiceText = `
+    ===================================
+              I N V O I C E
+    ===================================
+    Invoice #: ${inv.invoiceNumber}
+    Tanggal  : ${formatDate(inv.date)}
+    Status   : ${inv.paid ? 'LUNAS' : 'BELUM LUNAS'}
+    -----------------------------------
+    Dari     : ${settings.owner.name}
+    Client   : ${inv.clientName}
+    Project  : ${inv.projectTitle}
+    -----------------------------------
+    Rincian  : ${inv.items}
+    -----------------------------------
+    TOTAL    : ${formatRupiah(inv.total)}
+    ===================================
+    Terima kasih atas kepercayaan Anda!
+    Contact  : ${settings.owner.wa}
+    ===================================
+      `;
+
+      const blob = new Blob([invoiceText], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Invoice_${inv.invoiceNumber}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Invoice didownload!', 'success');
+    }
+
+    function toggleInvoicePaid(id) {
+      const invoices = getInvoices();
+      const idx = invoices.findIndex(i => i.id == id);
+      if (idx !== -1) {
+        invoices[idx].paid = !invoices[idx].paid;
+        setDB(DB_KEYS.INVOICES, invoices);
+        renderDashboardInvoices(document.getElementById('dashboardContent'));
+        showToast(`Invoice ${invoices[idx].paid ? 'Lunas' : 'Belum Lunas'}`, 'info');
+      }
+    }
+
+    function deleteInvoice(id) {
+      if (!confirm('Yakin hapus invoice ini?')) return;
+      const invoices = getInvoices().filter(i => i.id != id);
+      setDB(DB_KEYS.INVOICES, invoices);
+      renderDashboardInvoices(document.getElementById('dashboardContent'));
+      showToast('Invoice dihapus', 'warning');
+    }
+
+    // =============================================
+    // DATA EXPORT / IMPORT / RESET
+    // =============================================
+    function exportAllData() {
+      if (!confirm('Export semua data sebagai file JSON?')) return;
+      const data = {
+        projects: getProjects(),
+        clients: getClients(),
+        testimonials: getTestimonials(),
+        invoices: getInvoices(),
+        contacts: getContacts(),
+        settings: getSettings(),
+        exportDate: new Date().toISOString(),
+        version: '2.0',
+      };
+
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `veltrix_backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data berhasil diexport!', 'success');
+    }
+
+    function importAllData() {
+      document.getElementById('importFileInput').click();
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.projects) setDB(DB_KEYS.PROJECTS, data.projects);
+          if (data.clients) setDB(DB_KEYS.CLIENTS, data.clients);
+          if (data.testimonials) setDB(DB_KEYS.TESTIMONIALS, data.testimonials);
+          if (data.invoices) setDB(DB_KEYS.INVOICES, data.invoices);
+          if (data.contacts) setDB(DB_KEYS.CONTACTS, data.contacts);
+          if (data.settings) setDB(DB_KEYS.SETTINGS, data.settings);
+          showToast('Data berhasil diimport! Refresh halaman untuk melihat perubahan.', 'success');
+          setTimeout(() => location.reload(), 1500);
+        } catch (err) {
+          showToast('File tidak valid!', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetAllData() {
+      if (!confirm('⚠️ Yakin ingin mereset SEMUA data? Data akan kembali ke default. Tindakan ini tidak bisa dibatalkan!')) return;
+      if (!confirm('Ketik OK untuk konfirmasi reset semua data.')) return;
+
+      Object.values(DB_KEYS).forEach(key => localStorage.removeItem(key));
+      showToast('Semua data direset. Refresh halaman...', 'warning');
+      setTimeout(() => location.reload(), 1500);
+    }
+
+    // =============================================
+    // INITIALIZATION
+    // =============================================
+    function init() {
+      // Preloader
+      setTimeout(() => {
+        document.getElementById('preloader')?.classList.add('hidden');
+      }, 1200);
+
+      // Theme
+      initTheme();
+
+      // Stars
+      createStars();
+
+      // Typing
+      initTyping();
+
+      // Reveal observer
+      initRevealObserver();
+
+      // AI Chat
+      initAIChat();
+
+      // Render public sections
+      renderPublicProjects();
+      renderPublicTestimonials();
+
+      // Update user UI
+      updateUserUI();
+
+      // Handle hash navigation
+      handleHashChange();
+      window.addEventListener('hashchange', handleHashChange);
+
+      // Event listeners
+      document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+      document.getElementById('aiChatBtn')?.addEventListener('click', () => {
+        document.getElementById('aiChatWindow').classList.toggle('active');
+        document.getElementById('aiChatMessages').scrollTop = document.getElementById('aiChatMessages').scrollHeight;
+      });
+      document.getElementById('aiChatClose')?.addEventListener('click', () => {
+        document.getElementById('aiChatWindow').classList.remove('active');
+      });
+      document.getElementById('aiChatReset')?.addEventListener('click', resetAIChat);
+      document.getElementById('aiChatInput')?.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendAIMessage();
+      });
+      document.getElementById('modalOverlay')?.addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+      });
+      document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+
+      // Mobile nav links
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', function() {
+          document.getElementById('mobileMenu').classList.add('hidden');
+        });
+      });
+
+      // Dashboard tab switching
+      document.querySelectorAll('#dashboardTabs button').forEach(btn => {
+        btn.addEventListener('click', function() {
+          switchDashboardTab(this.dataset.tab);
+        });
+      });
+
+     // Scroll progress & back to top
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrollTop / docHeight) * 100;
+        document.getElementById('scrollProgress').style.width = progress + '%';
+        document.getElementById('backToTop').style.opacity = scrollTop > 400 ? '1' : '0';
+      });
+
+      // Esc to close modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // Update public stats from real data
+      const projects = getProjects();
+      const clients = getClients();
+      document.getElementById('statProjects').textContent = projects.length;
+      document.getElementById('statClients').textContent = clients.length;
+
+      // Render hero social icons
+      const settings = getSettings();
+      const socialIcons = document.getElementById('heroSocialIcons');
+      if (socialIcons && settings.socialLinks) {
+        const links = settings.socialLinks;
+        socialIcons.innerHTML = `
+          ${links.figma ? `<a href="${links.figma}" target="_blank" class="hover:text-blue-400 transition"><i class="fab fa-figma"></i></a>` : ''}
+          ${links.behance ? `<a href="${links.behance}" target="_blank" class="hover:text-blue-400 transition"><i class="fab fa-behance"></i></a>` : ''}
+          ${links.dribbble ? `<a href="${links.dribbble}" target="_blank" class="hover:text-pink-400 transition"><i class="fab fa-dribbble"></i></a>` : ''}
+          <a href="https://instagram.com/${settings.owner.ig}" target="_blank" class="hover:text-pink-400 transition"><i class="fab fa-instagram"></i></a>
+        `;
+      }
+
+      console.log('🚀 Veltrix Galaxy Portfolio Ultimate - Ready');
+      console.log('📊 Default Login: admin / admin123');
+      console.log('💡 Setup Formspree & ImgBB di Dashboard > Settings untuk fitur maksimal');
+    }
+
+    // Run initialization
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
